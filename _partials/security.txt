@@ -1,0 +1,4 @@
+Contact: mailto:software@airwai.com
+Preferred-Languages: en
+Canonical: https://airwai.com/.well-known/security.txt
+Expires: {{EXPIRES}}

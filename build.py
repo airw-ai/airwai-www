@@ -27,6 +27,7 @@ The build script:
   4. The remainder is the body content.
   5. Injects everything into _partials/base.html with the nav and footer.
   6. Writes docs/<page>/index.html (or docs/index.html for src/index.html).
+  7. Writes docs/.well-known/security.txt from _partials/security.txt.
 
 Output path mapping:
   src/index.html               → docs/index.html
@@ -40,6 +41,7 @@ Asset prefix is computed from output depth:
   docs/customers/sbd/index.html → ASSET_PREFIX="../../"
 """
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 import shutil
@@ -159,6 +161,19 @@ def build_page(src_path, base_tpl, nav_tpl, footer_tpl, signup_tpl=""):
     return out_path, len(page)
 
 
+def write_security_txt():
+    """Write docs/.well-known/security.txt (RFC 9116) from _partials/security.txt.
+
+    The Expires field is stamped at build time, one year out, so the file stays
+    valid as long as the site is deployed at least once a year.
+    """
+    expires = (datetime.now(timezone.utc) + timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out_path = DOCS / ".well-known" / "security.txt"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(read(PARTIALS / "security.txt").replace("{{EXPIRES}}", expires))
+    return out_path
+
+
 def main():
     if not SRC.exists():
         print(f"FATAL: {SRC} does not exist.", file=sys.stderr)
@@ -190,6 +205,8 @@ def main():
         rel_src = src_path.relative_to(ROOT)
         rel_out = out_path.relative_to(ROOT)
         print(f"  {rel_src}  →  {rel_out}  ({size:,} bytes)")
+    sec = write_security_txt()
+    print(f"  _partials/security.txt  →  {sec.relative_to(ROOT)}")
     print(f"\nDone. {len(sources)} pages built.")
 
 
