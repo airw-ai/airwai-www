@@ -1,6 +1,6 @@
 <!-- @meta
 title: Trust Center · Airwai
-description: Security, data handling, and compliance posture for the LAIRA platform. Where your data lives, who can touch it, how it is protected, what rights you keep, and what happens when the contract ends. US data residency, AWS US regions, SOC 2 and NIST alignment in progress.
+description: Security, data handling, and compliance posture for the LAIRA platform. Where your data lives, who can touch it, how it is protected, what rights you keep, and what happens when the contract ends. US data residency, AWS US regions, SOC 2 in preparation, NIST alignment in progress.
 @meta-end -->
 
 <style>
@@ -128,15 +128,15 @@ description: Security, data handling, and compliance posture for the LAIRA platf
       <tbody>
         <tr><th>Where is my data stored and processed?</th><td>United States only. AWS US regions.</td></tr>
         <tr><th>Is the infrastructure FedRAMP authorized?</th><td>We run on commercial AWS US regions; the underlying AWS services carry FedRAMP Moderate authorization at the infrastructure level. FedRAMP High and Department of War impact-level workloads deploy via AWS GovCloud (US) under a separate order. Airwai itself does not hold a FedRAMP authorization.</td></tr>
-        <tr><th>SOC 2?</th><td>Type II audit in progress, not yet certified. Report available under NDA on issuance.</td></tr>
+        <tr><th>SOC 2?</th><td>In preparation. The audit has not started and we do not hold a report. A report will be available under NDA once one is issued.</td></tr>
         <tr><th>NIST?</th><td>Security program aligned to NIST SP 800-171 control families; alignment in progress and self-assessed, not third-party certified.</td></tr>
         <tr><th>Encryption?</th><td>TLS 1.2+ in transit, AES-256 at rest, keys in AWS KMS.</td></tr>
-        <tr><th>SSO?</th><td>SAML 2.0 / OIDC federation supported for enterprise identity providers, plus native auth with MFA.</td></tr>
+        <tr><th>SSO?</th><td>SAML 2.0 / OIDC federation is supported and is configured per customer on request. Native sign-in offers MFA, which is optional by default.</td></tr>
         <tr><th>Who are your sub-processors?</th><td>Amazon Web Services (US regions). Current list maintained on this page with 30 days' advance notice of changes.</td></tr>
         <tr><th>Do you sell my data?</th><td>No. Never, and not for advertising either.</td></tr>
         <tr><th>What data rights does Airwai keep?</th><td>Anonymized and aggregated condition and outcome data, which can never identify you, your sites, or any person. You receive all outcomes for your own assets.</td></tr>
         <tr><th>What happens at contract end?</th><td>60-day read/export window, then deletion within 90 days (backups age out on their normal cycle).</td></tr>
-        <tr><th>Security incident notice?</th><td>Without undue delay, and within 72 hours of confirmation.</td></tr>
+        <tr><th>Security incident notice?</th><td>Our Data Processing Addendum commits us to notify you without undue delay, and within 72 hours of confirming an incident.</td></tr>
         <tr><th>Availability commitment?</th><td>99.5% monthly uptime on the cloud platform, backed by a published service-credit schedule in the SLA.</td></tr>
       </tbody>
     </table>
@@ -152,8 +152,8 @@ description: Security, data handling, and compliance posture for the LAIRA platf
 
     <ul class="posture-list">
       <li>
-        <strong>SOC 2 Type II: in progress.</strong>
-        Airwai is engaged in a SOC 2 Type II audit process. We do not yet hold the report. When it issues, it will be available here under NDA, and this page will be updated the day it is.
+        <strong>SOC 2: in preparation, audit not yet started.</strong>
+        Airwai is preparing for a SOC 2 examination. No audit is under way yet and we do not hold a report. When a report issues, it will be available here under NDA, and this page will be updated the day it is.
       </li>
       <li>
         <strong>NIST SP 800-171: alignment in progress.</strong>
@@ -199,8 +199,8 @@ description: Security, data handling, and compliance posture for the LAIRA platf
       <li><strong>In transit:</strong> TLS 1.2 or higher for all data moving between field devices, the LAIRA platform, and your endpoints, including your ArcGIS environment.</li>
       <li><strong>At rest:</strong> AES-256 encryption for all customer data, with encryption keys managed in AWS Key Management Service (KMS).</li>
       <li><strong>Tenant isolation:</strong> logical tenant isolation in the database tier, including row-level security.</li>
-      <li><strong>Single sign-on:</strong> SAML 2.0 and OIDC federation for your identity provider, alongside native authentication with MFA.</li>
-      <li><strong>Airwai-side access:</strong> least-privilege access for Airwai personnel; production access is restricted to named engineers, logged, and reviewed; MFA is required for all Airwai administrative access. You administer your own users and roles in the platform.</li>
+      <li><strong>Single sign-on:</strong> SAML 2.0 and OIDC federation with your identity provider is supported and is configured per customer on request. Native sign-in offers MFA, which is optional by default.</li>
+      <li><strong>Airwai-side access:</strong> least-privilege access for Airwai personnel; production access is restricted to named engineers and logged; MFA is enforced on Airwai's workforce sign-in to AWS and on our source-control organization. You administer your own users and roles in the platform.</li>
     </ul>
   </div>
 </section>
@@ -213,7 +213,7 @@ description: Security, data handling, and compliance posture for the LAIRA platf
 
     <ul class="fact-list">
       <li><strong>Segregated AWS accounts</strong> for production, logging, and audit functions, with centralized log archiving and infrastructure-as-code change management.</li>
-      <li><strong>Private-subnet, firewalled database tiers;</strong> vulnerability management with prioritized remediation.</li>
+      <li><strong>Private-subnet, firewalled database tiers.</strong> Automated dependency, secret, and container-image scanning are in place; a formal vulnerability-remediation program with severity targets is in progress.</li>
     </ul>
 
     <div class="airgap-card">
@@ -303,12 +303,12 @@ description: Security, data handling, and compliance posture for the LAIRA platf
       <div class="col-6">
         <p class="eyebrow">Incident response</p>
         <h2 class="display-md">Notice within 72 hours<br/>of confirmation<span class="navy">.</span></h2>
-        <p class="body-lg" style="margin-top: 20px; color: var(--ink); opacity: 0.82;">If we confirm a security incident affecting your data, we notify you without undue delay, and in any event within 72 hours of confirmation, with the nature and scope of the incident, the data categories affected, the measures taken or planned, and a contact point, supplemented as the investigation develops. The full mechanics are in the DPA.</p>
+        <p class="body-lg" style="margin-top: 20px; color: var(--ink); opacity: 0.82;">Our Data Processing Addendum obliges us, on confirming a security incident affecting your data, to notify you without undue delay, and in any event within 72 hours of confirmation, with the nature and scope of the incident, the data categories affected, the measures taken or planned, and a contact point, supplemented as the investigation develops. The full mechanics are in the DPA.</p>
       </div>
       <div class="col-6">
         <p class="eyebrow">Availability and support</p>
         <h2 class="display-md">99.5% monthly uptime,<br/>credit-backed<span class="navy">.</span></h2>
-        <p class="body-lg" style="margin-top: 20px; color: var(--ink); opacity: 0.82;">The LAIRA cloud platform carries a 99.5% monthly uptime commitment, measured by automated synthetic monitoring, with a published service-credit schedule, defined support severities and response targets, and a chronic-failure termination right. Rig-as-Service subscriptions additionally carry a hardware-availability commitment (remote diagnosis within one business day; repair-or-replace shipment targets; out-of-service credits). The SLA is the complete commitment.</p>
+        <p class="body-lg" style="margin-top: 20px; color: var(--ink); opacity: 0.82;">The LAIRA cloud platform carries a 99.5% monthly uptime commitment, with a published service-credit schedule, defined support severities and response targets, and a chronic-failure termination right. Rig-as-Service subscriptions additionally carry a hardware-availability commitment (remote diagnosis within one business day; repair-or-replace shipment targets; out-of-service credits). The SLA is the complete commitment.</p>
       </div>
     </div>
   </div>
@@ -358,7 +358,7 @@ description: Security, data handling, and compliance posture for the LAIRA platf
       </li>
       <li>
         <span class="k">Vulnerability reports</span>
-        Same address. We acknowledge good-faith reports and do not pursue researchers acting in good faith within scope.
+        <a href="mailto:software@airwai.com">software@airwai.com</a>. We read reports sent to this address and will respond.
       </li>
       <li>
         <span class="k">Everything else</span>
